@@ -281,13 +281,13 @@ struct DenTableView: View {
         session = engine.session(id: s.id)
         bet = min(bet, session?.coins ?? 1)
         if r.win {
-            lastResult = "赢 · \(r.detail) · +\(max(0, r.payout - bet)) 注"
+            lastResult = "赢 · \(r.text) · +\(max(0, r.payout - bet)) 注"
             penalty = nil
         } else {
             if let c = r.cloth {
-                lastResult = "输 · \(r.detail) · 褪「\(c.name)」"
+                lastResult = "输 · \(r.text) · 褪「\(c.name)」"
             } else {
-                lastResult = "输 · \(r.detail) · 已无衣物可褪"
+                lastResult = "输 · \(r.text) · 已无衣物可褪"
             }
             penalty = r.task
         }

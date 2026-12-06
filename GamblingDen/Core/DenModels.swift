@@ -1,12 +1,13 @@
 import Foundation
 
 // MARK: - 赌局：原作四类
-enum GameKind: String, Codable, CaseIterable {
+enum GameKind: String, Codable, CaseIterable, Identifiable {
     case baccarat   // 庄闲
     case sicbo      // 骰盅
     case poker      // 梭哈
     case highLow    // 高低
 
+    var id: String { rawValue }
     var displayName: String {
         switch self {
         case .baccarat: return "庄闲"
